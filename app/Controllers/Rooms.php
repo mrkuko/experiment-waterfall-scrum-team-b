@@ -42,3 +42,25 @@ class Rooms extends BaseController
         return redirect()->to('/rooms')->with('success', 'Učebňa bola pridaná.');
     }
 }
+class Rooms extends BaseController
+{
+    // Detail učebne (US-05)
+    public function show($id = null)
+    {
+        $room = (new RoomModel())->find($id);
+
+        if ($room === null) {
+            return $this->response
+                ->setStatusCode(404)
+                ->setBody(view('rooms/show', [
+                    'title' => 'Učebňa neexistuje',
+                    'room'  => null,
+                ]));
+        }
+
+        return view('rooms/show', [
+            'title' => 'Detail učebne',
+            'room'  => $room,
+        ]);
+    }
+}
